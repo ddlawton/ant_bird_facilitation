@@ -70,6 +70,22 @@ raw_points <- function(...) {
   )
 }
 
+grouped_raw_points <- function(...) {
+  ggplot2::geom_point(
+    position = ggplot2::position_jitterdodge(
+      jitter.width = project_config$plot$raw_jitter_width,
+      jitter.height = 0,
+      dodge.width = 0.7,
+      seed = 1
+    ),
+    size = project_config$plot$raw_point_size,
+    alpha = project_config$plot$raw_point_alpha,
+    shape = 21,
+    show.legend = FALSE,
+    ...
+  )
+}
+
 marginal_points <- function(data, estimate_column, x_column, color_column = NULL) {
   mapping <- ggplot2::aes(
     x = .data[[x_column]],
@@ -93,7 +109,7 @@ marginal_points <- function(data, estimate_column, x_column, color_column = NULL
   )
 }
 
-zero_axis <- function(y_max = NULL, breaks = NULL) {
+zero_axis <- function(y_max = NULL, breaks = ggplot2::waiver()) {
   ggplot2::scale_y_continuous(
     limits = c(0, if (is.null(y_max)) NA_real_ else y_max),
     breaks = breaks

@@ -45,5 +45,29 @@ Shared project settings and reusable helpers live in `src/`.
 - `src/utils/plot_utils.R` provides the standard theme, scales, raw points, marginal means, and y-axis helpers.
 - `src/utils/model_utils.R` provides model fitting, diagnostics, marginal means, coefficient tables, and model overviews.
 
+## analyses and manuscript figures
+
+The script names describe their subjects; figure numbers below refer to the current
+draft and may change. Run scripts from the repository root.
+
+| Draft figure | Script |
+| --- | --- |
+| 1: study system and hypothesis | Photos and conceptual illustration; no analysis script |
+| 2: bird and nest abundance and distribution | [`ant_bird_nest_interactions.R`](../scripts/ant_bird_nest_interactions.R) |
+| 3: nest predation | [`nest_predation_rates.R`](../scripts/nest_predation_rates.R) |
+| 4: habitat structure | [`habitat_structure.R`](../scripts/habitat_structure.R) |
+| S1: initial plant conditions | [`initial_plant_conditions.R`](../scripts/supplementary_figures/initial_plant_conditions.R) |
+| S2: ant-mound abundance | [`ant_mound_abundance.R`](../scripts/supplementary_figures/ant_mound_abundance.R) |
+| S3: soil bulk density and pH | [`soil_bulk_density_ph.R`](../scripts/supplementary_figures/soil_bulk_density_ph.R) |
+| S4: soil moisture, nutrients and temperature | [`soil_moisture_nutrients_temperature.R`](../scripts/supplementary_figures/soil_moisture_nutrients_temperature.R) |
+
+Analysis functions are organized by subject in `src/analyses/`; supplementary
+analyses share their soil and plotting helpers rather than duplicating them.
+
+Run plotting regression checks from the repository root with `Rscript tests/test_plotting.R`.
+The figure analyses are provisional: the unmowed available soil nitrogen model
+currently reports a non-positive-definite Hessian and needs statistical review.
+Three nest-proportion observations are missing because no nests were recorded;
+they are excluded from that panel.
 
 
