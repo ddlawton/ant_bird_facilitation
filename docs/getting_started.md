@@ -37,5 +37,13 @@ If you have questions, please let me know.
 
 - all models also need a table to give model summaries (e.g. r^2,estimates, p-value, t-values, etc). if necessary (like in the tweedie distribution) the power values should also be included
 
+## shared r utilities
+
+Shared project settings and reusable helpers live in `src/`.
+
+- `src/utils/config.R` sets factor order, reader-friendly labels, colors, and plot sizing.
+- `src/utils/plot_utils.R` provides the standard theme, scales, raw points, marginal means, and y-axis helpers.
+- `src/utils/model_utils.R` provides model fitting, diagnostics, marginal means, coefficient tables, and model overviews.
+
 
 
