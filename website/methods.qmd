@@ -1,0 +1,89 @@
+---
+title: "Methods"
+---
+
+## Study site and species
+
+We worked in temperate meadow grassland in northeastern China (44°35.5′ N,
+123°30.5′ E), dominated by the grasses *Leymus chinensis* and *Phragmites
+australis*. Yellow meadow ants (*Lasius* spp.) build persistent, vegetated soil
+mounds there. Our focal ground-nesting bird was the eastern spot-billed duck
+(*Anas zonorhyncha*; hereafter "birds"), which nests in tall grass, including on
+ant mounds.
+
+## Experimental design
+
+We used a randomized block 2 × 2 factorial experiment. In July 2015 we
+established four 300 × 300 m plots, at least 400 m apart, in each of six
+grasslands (blocks) separated by 3–5 km, and surveyed baseline vegetation.
+
+- **Mowing:** two plots per block continued to be mowed each August (*mowed*),
+  and mowing stopped in the other two from August 2015 (*unmowed*).
+- **Mound vegetation:** within each mowing treatment, vegetation on mounds more
+  than 1 m in diameter was either clipped each April to the height of the
+  surrounding area (*removed*) or left uncut (*intact*). Intact mounds were
+  visited and handled to match disturbance.
+
+## Field measurements
+
+All response variables were measured in 2018 and 2019.
+
+- **Birds and nests:** birds were counted during ten 30-min sessions per plot in
+  May–June and summed to an annual abundance index. Nests with eggs were
+  searched for along two 200 × 50 m transects per plot. We noted whether each
+  bird or nest was on an ant mound.
+- **Ant mounds:** mounds more than 1 m in diameter were counted along two
+  further 200 × 50 m transects per plot.
+- **Vegetation:** total cover and canopy height were measured in June in 1 × 1 m
+  quadrats on ten mounds per plot, each paired with an off-mound quadrat
+  15–20 m away.
+- **Nest predation:** in June, an artificial nest containing two chicken eggs
+  was placed in each quadrat (20 per plot). Nests were checked after 10 and
+  21 days and scored as predated if any egg was missing, displaced or damaged.
+- **Soil:** in July, bulk density, moisture and temperature (0–20 cm) were
+  measured at the same paired locations, and samples were analyzed for pH,
+  available nitrogen (NH₄⁺ + NO₃⁻) and available phosphorus.
+
+## Statistical analysis
+
+The plot was the experimental unit (n = 6 per treatment), so we averaged
+measurements within plots and across the two years.
+
+**Birds, nests and ant mounds** were analyzed with linear models that included
+block, mowing, mound vegetation and the mowing × vegetation interaction.
+
+**Mound use** was the annual percentage of birds, or nests, found on mounds,
+averaged for each plot. Plot-years without nests (n = 3) were excluded from
+nest use. Treatments were compared within blocks using paired *t*-tests.
+
+**Vegetation, predation and soil** were analyzed as the difference between
+paired locations (on mound − off mound), using the same linear model. A nonzero
+difference indicates that mounds differ from their surroundings, and the
+mowing × vegetation interaction tests whether mowing changes the effect of mound
+vegetation on that difference. Mowing effects off mounds were tested with the
+same model applied to off-mound values.
+
+We report estimated differences with 95% confidence intervals (CI), using
+α = 0.05. P-values for comparisons between specific treatments or locations were
+adjusted for multiple testing within each response (Holm). Mowing × mound
+vegetation interactions were each tested once and are not adjusted, and
+confidence intervals are unadjusted. In figures, letters show all pairwise
+comparisons among the four treatments (Tukey; Holm for mound use), and `*` marks
+an on/off mound difference (Holm-adjusted). We checked model assumptions with
+residual and quantile–quantile plots ([Supporting results](supporting.qmd)).
+Baseline vegetation is summarized descriptively.
+
+Analyses were run in R [@R] with `emmeans` [@emmeans] and `multcompView`
+[@multcompView]. Figures were drawn with `ggplot2`, `patchwork` and `ggpubr`
+[@ggplot2; @patchwork; @ggpubr].
+
+## Data and code availability
+
+The analysis is fully reproducible with a `targets` pipeline [@targets], with
+package versions recorded by `renv` [@renv] and this site built with Quarto
+[@quarto].
+
+[Plot design](generated/study_design_plots.csv) ·
+[Data checks](generated/study_design_issues.csv) ·
+[Pairwise comparisons](generated/letter_pairs.csv) ·
+[Letter groups](generated/letter_groups.csv)

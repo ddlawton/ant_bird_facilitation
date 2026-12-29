@@ -1,0 +1,26 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Ant–bird facilitation"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Overview
+      - href: methods.qmd
+        text: Methods
+      - href: results.qmd
+        text: Results
+      - href: supporting.qmd
+        text: Supporting results
+
+bibliography: references.bib
+format:
+  html:
+    theme: cosmo
+    toc: true
+    css: styles.css
+
+execute:
+  echo: false
