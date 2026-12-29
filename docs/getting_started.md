@@ -10,8 +10,8 @@ predation, ant mounds and soil were measured.
 
 Setup and code layout are in the [README](../README.md).
 
-The draft manuscript is kept locally in `docs/manuscript/`, which is not tracked
-by git. It is a rough draft; the website reflects the current analyses.
+The draft manuscript, if available locally, is kept in `docs/manuscript/` and is
+not tracked by git. The website reflects the current analyses.
 
 ## Data
 
@@ -23,7 +23,9 @@ One Excel workbook in `data/raw/`, with three sheets:
 | `2018_2019_ant-bird-nest` | plot and year | birds, nests, how many were on mounds, ant mounds |
 | `2018_2019_plant_soil_predation` | plot, year and on/off mound | plant cover and height, soil, artificial nests predated |
 
-2018 and 2019 are averaged, giving one value per plot (6 per treatment).
+2018 and 2019 are averaged, giving one value per plot (6 per treatment), or one
+per plot and location for on/off measurements. For the proportion of nests on
+mounds, years with no nests do not have a proportion and are omitted.
 
 ## How the analysis works
 
@@ -54,13 +56,6 @@ targets::tar_read(bird_comparisons)   # look at any step by name
 
 Then run `tar_make()` and `quarto render website`. A new workbook that breaks the
 expected design or contains impossible values stops at `src/data/checks.R`.
-
-## Open questions for the field team
-
-
-- 2019 rows have no independent plot labels and are matched by row position.
-- The baseline survey date (June or July 2015) needs confirmation.
-- Soil temperature units are unconfirmed.
 
 ## Standards
 
