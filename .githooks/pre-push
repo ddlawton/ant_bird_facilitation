@@ -1,0 +1,6 @@
+#!/bin/sh
+# Rebuild the results and test them before each push.
+# Skip once with: git push --no-verify
+set -e
+Rscript -e 'targets::tar_make()'
+Rscript tests/run_all.R

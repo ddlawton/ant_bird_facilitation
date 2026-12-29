@@ -1,0 +1,6 @@
+linters: linters_with_defaults(
+    line_length_linter(100),
+    # Column names used inside dplyr/ggplot2 would be reported as undefined
+    object_usage_linter = NULL
+  )
+encoding: "UTF-8"
