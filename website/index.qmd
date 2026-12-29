@@ -1,0 +1,43 @@
+---
+title: "Ant–bird facilitation under mowing"
+---
+
+## Summary
+
+We asked whether ant mounds become more important to ground-nesting ducks when
+grasslands are mown. In a meadow in northeastern China, we crossed mowing with
+removal of ant-mound vegetation (six blocks), and in 2018 and 2019 recorded
+eastern spot-billed ducks, their nests, predation of artificial nests,
+vegetation and soils.
+
+![**The study system and our working hypothesis.** (A) Annual mowing in August; (B) a *Lasius* ant mound in mown grassland; (C) eastern spot-billed duck (*Anas zonorhyncha*); (D) its nest; (E) Siberian weasel (*Mustela sibirica*), a main mammalian predator; (F) large ant mounds at the study site, seen from above. (G) In unmown grassland, we expected the surrounding plants to hide ducks well enough that they would show no preference for mounds. (H) In mown grassland, we expected higher predation risk and greater use of mounds as refuges. G and H show predictions, not results. Photo credit: Zhiwei Zhong.](images/study_system.jpg){fig-alt="Photographs of mowing, an ant mound, the duck, its nest, a weasel and the mound landscape, with diagrams contrasting the predicted use of ant mounds by ducks in unmown and mown grassland."}
+
+## Main findings
+
+- Mowing reduced duck and nest numbers most where mound vegetation had been
+  removed. In mown plots, retaining it was associated with roughly twice as many
+  birds and nests.
+- Where mound vegetation was intact, a greater share of birds and nests occurred
+  on mounds after mowing.
+- In those plots, predation of artificial nests was lower on mounds (about 51%)
+  than immediately off them (79%).
+- Intact mounds supported taller vegetation than their surroundings, and mound
+  soils had lower pH.
+
+## Implications
+
+Ant mounds appear to provide small refuges that matter once the surrounding
+meadow is cut. Retaining mound vegetation during mowing may be a practical
+measure for ground-nesting birds.
+
+## Limitations
+
+We did not follow the fate of natural nests, so effects on breeding success are
+unknown. Nor can we attribute the lower predation to vegetation height or cover
+specifically. A small sample size limits the generality of our conclusions.
+
+## Full analysis
+
+- [Methods](methods.qmd): data and analytical approach.
+- [Results](results.qmd): main figures and tables.
+- [Supporting results](supporting.qmd): replication, soil and ant-mound data, and model checks.

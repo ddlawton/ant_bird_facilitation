@@ -1,0 +1,4 @@
+#!/bin/sh
+# Style check before each commit (checks the files as they are on disk).
+# Skip once with: git commit --no-verify
+exec Rscript tests/lint.R

@@ -1,0 +1,208 @@
+---
+title: "Results"
+---
+
+```{r}
+# Every number on this page is read from the tables the pipeline saves
+bird_results <- read.csv("generated/bird_comparisons.csv")
+use_results <- read.csv("generated/mound_use_comparisons.csv")
+habitat_results <- read.csv("generated/habitat_comparisons.csv")
+predation_results <- read.csv("generated/predation_comparisons.csv")
+soil_results <- read.csv("generated/supporting_comparisons.csv")
+
+# For the text: estimate, 95% CI and adjusted p of one comparison.
+# size = TRUE reports a decrease as a positive amount; inside = TRUE formats it
+# for use within existing brackets.
+stat <- function(data, outcome, contrast, unit = "", size = FALSE, inside = FALSE) {
+  row <- data[data$outcome == outcome & data$contrast == contrast, ]
+  stopifnot(nrow(row) == 1, row$status == "available")
+  values <- c(row$estimate, row$lower, row$upper)
+  if (size && row$estimate < 0) values <- -values[c(1, 3, 2)]
+  number <- function(x) sub("^-", "−", sprintf("%.1f", x))
+  p <- if (row$p_adjusted < 0.001) "< 0.001" else paste("=", signif(row$p_adjusted, 2))
+  sprintf(if (inside) "%s%s; 95%% CI %s to %s, *p* %s" else "%s%s (95%% CI %s to %s, *p* %s)",
+          number(values[1]), unit, number(values[2]), number(values[3]), p)
+}
+# The adjusted p-value alone
+p_text <- function(data, outcome, contrast) {
+  p <- data$p_adjusted[data$outcome == outcome & data$contrast == contrast]
+  stopifnot(length(p) == 1)
+  if (p < 0.001) "*p* < 0.001" else paste("*p* =", signif(p, 2))
+}
+# Comparison names in the data = wording shown in tables
+comparison_labels <- c(
+  "intact - removed, unmowed" = "intact − removed (unmowed)",
+  "intact - removed, mowed" = "intact − removed (mowed)",
+  "mowed - unmowed, intact" = "mowed − unmowed (intact)",
+  "mowed - unmowed, removed" = "mowed − unmowed (removed)",
+  "mowed - unmowed vegetation effect" = "mowing × vegetation interaction",
+  "on - off, intact, unmowed" = "on − off mound (unmowed, intact)",
+  "on - off, intact, mowed" = "on − off mound (mowed, intact)",
+  "on - off, removed, unmowed" = "on − off mound (unmowed, removed)",
+  "on - off, removed, mowed" = "on − off mound (mowed, removed)",
+  "intact - removed on/off difference, unmowed" = "vegetation effect on on − off (unmowed)",
+  "intact - removed on/off difference, mowed" = "vegetation effect on on − off (mowed)",
+  "mowed - unmowed on/off difference, intact" = "mowing effect on on − off (intact)",
+  "mowed - unmowed vegetation effect on on/off difference" =
+    "mowing × vegetation interaction on on − off",
+  "off-mound: mowed - unmowed, intact" = "off mound: mowed − unmowed (intact)",
+  "off-mound: mowed - unmowed, removed" = "off mound: mowed − unmowed (removed)"
+)
+result_table <- function(data, comparisons) {
+  selected <- data[data$contrast %in% comparisons, ]
+  stopifnot(all(selected$status == "available"))
+  table <- data.frame(
+    response = sub("bird abundance index", "bird abundance", selected$outcome),
+    comparison = unname(comparison_labels[selected$contrast]),
+    estimate = sprintf("%.1f", selected$estimate),
+    interval = sprintf("%.1f to %.1f", selected$lower, selected$upper),
+    p = format.pval(selected$p_adjusted, digits = 2, eps = 0.001),
+    units = sub("^observations", "birds", selected$units)
+  )
+  knitr::kable(table, format = "html", align = "llrrrl",
+               col.names = c("response", "comparison", "estimate", "95% CI", "p", "units"))
+}
+treatment_comparisons <- c(
+  "intact - removed, unmowed", "intact - removed, mowed",
+  "mowed - unmowed, intact", "mowed - unmowed, removed",
+  "mowed - unmowed vegetation effect"
+)
+location_comparisons <- c(
+  "on - off, intact, unmowed", "on - off, intact, mowed",
+  "on - off, removed, unmowed", "on - off, removed, mowed",
+  "intact - removed on/off difference, unmowed",
+  "intact - removed on/off difference, mowed",
+  "mowed - unmowed on/off difference, intact",
+  "mowed - unmowed vegetation effect on on/off difference",
+  "off-mound: mowed - unmowed, intact", "off-mound: mowed - unmowed, removed"
+)
+```
+
+Estimates are differences between treatment means (n = 6 plots per treatment),
+with 95% confidence intervals (CI). Counts of birds and nests are per plot per
+year, and "points" are percentage points.
+
+## Mound vegetation buffered birds and nests against mowing
+
+Mowing reduced bird abundance and nest numbers where mound vegetation had been
+removed, but not significantly where it was left intact (@fig-birds,
+@tbl-birds). In mowed plots,
+intact mounds supported more birds
+(`r stat(bird_results, "bird abundance index", "intact - removed, mowed", inside = TRUE)`) and
+more nests
+(`r stat(bird_results, "nest abundance", "intact - removed, mowed", inside = TRUE)`) than where
+it was removed. Removal had no clear effect in unmowed plots, and the benefit of
+intact vegetation was greater under mowing (mowing × vegetation: birds,
+`r p_text(bird_results, "bird abundance index", "mowed - unmowed vegetation effect")`;
+nests,
+`r p_text(bird_results, "nest abundance", "mowed - unmowed vegetation effect")`).
+
+![Bird abundance (left) and nests (right) per plot per year. Small circles are plots (mean of 2018 and 2019), diamonds are treatment means, and bars are 95% CI (n = 6). Within each panel, treatments sharing a letter do not differ (Tukey-adjusted, α = 0.05).](generated/birds.png){#fig-birds fig-alt="Bird abundance and nest numbers in the four mowing and mound-vegetation treatments."}
+
+```{r}
+#| label: tbl-birds
+#| tbl-cap: >-
+#|   Effects of mound-vegetation removal and mowing on bird abundance and nests.
+#|   P-values are Holm-adjusted within each response, except interactions.
+result_table(bird_results, treatment_comparisons)
+```
+
+[Data](generated/bird_comparisons.csv)
+
+## Birds used mounds more in mowed plots
+
+Where mound vegetation was intact, mowing increased the share of birds found on
+mounds by `r stat(use_results, "bird observations on mounds", "mowed - unmowed, intact", " points")`,
+and the share of nests by
+`r stat(use_results, "nests on mounds", "mowed - unmowed, intact", " points")`
+(@fig-use, @tbl-use). Neither increased clearly where the vegetation had been
+removed. In mowed plots, removal did not significantly change the share of birds
+(`r p_text(use_results, "bird observations on mounds", "intact - removed, mowed")`)
+or nests
+(`r p_text(use_results, "nests on mounds", "intact - removed, mowed")`)
+found on mounds.
+The mowing × vegetation interaction was not significant for either response.
+
+![Percentage of birds (left) and nests (right) found on ant mounds. Symbols as in @fig-birds. Within each panel, treatments sharing a letter do not differ (paired *t*-tests, Holm-adjusted, α = 0.05).](generated/mound_use.png){#fig-use fig-alt="Percentages of birds and nests found on mounds in the four treatments."}
+
+```{r}
+#| label: tbl-use
+#| tbl-cap: >-
+#|   Effects of mound-vegetation removal and mowing on the percentage of birds and
+#|   nests found on mounds. P-values are Holm-adjusted within each response, except
+#|   interactions.
+result_table(use_results, treatment_comparisons)
+```
+
+[Data](generated/mound_use_comparisons.csv)
+
+## Intact mounds remained taller than their surroundings
+
+Off mounds, mowing reduced plant cover by about
+`r stat(habitat_results, "plant cover", "off-mound: mowed - unmowed, intact", " points", size = TRUE)`,
+and height by
+`r stat(habitat_results, "plant height", "off-mound: mowed - unmowed, intact", " cm", size = TRUE)`
+(intact-vegetation plots; @tbl-habitat). Intact mounds carried taller vegetation
+than their surroundings in both unmowed
+(`r stat(habitat_results, "plant height", "on - off, intact, unmowed", " cm", inside = TRUE)`)
+and mowed plots
+(`r stat(habitat_results, "plant height", "on - off, intact, mowed", " cm", inside = TRUE)`);
+this height advantage disappeared when mound vegetation was removed
+(@fig-habitat).
+
+In mowed plots, intact mounds also had more cover than their surroundings
+(`r stat(habitat_results, "plant cover", "on - off, intact, mowed", " points", inside = TRUE)`).
+Mowing did not significantly change the effect of mound vegetation on either
+cover
+(`r p_text(habitat_results, "plant cover", "mowed - unmowed vegetation effect on on/off difference")`)
+or height
+(`r p_text(habitat_results, "plant height", "mowed - unmowed vegetation effect on on/off difference")`).
+
+![Plant cover (A, B) and height (C, D) on and off ant mounds. **A, C:** plot means; lines join the two locations within a plot. **B, D:** difference between locations (on − off); values above the dashed line are higher on mounds. Letters compare differences among treatments (Tukey-adjusted); `*` marks a difference from zero (Holm-adjusted p < 0.05). Diamonds are means and bars are 95% CI (n = 6).](generated/habitat.png){#fig-habitat fig-alt="Plant cover and height on and off mounds, and the on minus off differences, in the four treatments."}
+
+```{r}
+#| label: tbl-habitat
+#| tbl-cap: >-
+#|   Plant cover and height on versus off mounds, and the effects of mound-vegetation
+#|   removal and mowing. P-values are Holm-adjusted within each response, except
+#|   interactions.
+result_table(habitat_results, location_comparisons)
+```
+
+[Data](generated/habitat_comparisons.csv)
+
+## Intact mound vegetation lowered nest predation in mowed plots
+
+Mowing sharply increased predation of artificial nests off mounds, by
+`r stat(predation_results, "artificial-nest predation", "off-mound: mowed - unmowed, intact", " points")`
+in intact-vegetation plots. In mowed plots with intact vegetation, predation was
+lower on mounds than off them, a difference of
+`r stat(predation_results, "artificial-nest predation", "on - off, intact, mowed", " points", size = TRUE)`
+(@fig-predation, @tbl-predation). There was no clear difference between mound
+and off-mound nests in the other treatments. The effect of mound vegetation on
+this difference depended on mowing (mowing × vegetation,
+`r p_text(predation_results, "artificial-nest predation", "mowed - unmowed vegetation effect on on/off difference")`).
+
+![Predation of artificial nests on and off ant mounds. **A:** percentage of nests predated; lines join the two locations within a plot. **B:** difference between locations (on − off); values below the dashed line mean lower predation on mounds. Letters compare differences among treatments (Tukey-adjusted); `*` marks a difference from zero (Holm-adjusted p < 0.05). Diamonds are means and bars are 95% CI (n = 6).](generated/predation.png){#fig-predation fig-alt="Artificial-nest predation on and off mounds, and the on minus off difference, in the four treatments."}
+
+```{r}
+#| label: tbl-predation
+#| tbl-cap: >-
+#|   Predation of artificial nests on versus off mounds, and the effects of
+#|   mound-vegetation removal and mowing. P-values are Holm-adjusted within each
+#|   response, except interactions.
+result_table(predation_results, location_comparisons)
+```
+
+[Data](generated/predation_comparisons.csv)
+
+## Mounds differed in soil bulk density and pH
+
+Soils on mounds had lower pH than adjacent soils in all four treatments, and
+lower bulk density in all but mowed plots where mound vegetation had been removed
+([Supporting results](supporting.qmd#soil-properties)). The size of
+the pH difference depended on mowing and mound vegetation combined
+(`r p_text(soil_results, "soil pH", "mowed - unmowed vegetation effect on on/off difference")`).
+Moisture, temperature, nitrogen and phosphorus did not differ significantly
+between locations. Ant-mound abundance did not differ significantly among
+treatments.

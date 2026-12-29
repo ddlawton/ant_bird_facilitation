@@ -1,0 +1,97 @@
+---
+title: "Supporting results"
+crossref:
+  custom:
+    - kind: float
+      key: suppfig
+      reference-prefix: "Figure S"
+      caption-prefix: "Figure S"
+      space-before-numbering: false
+      latex-env: suppfig
+    - kind: float
+      key: supptbl
+      reference-prefix: "Table S"
+      caption-prefix: "Table S"
+      space-before-numbering: false
+      latex-env: supptbl
+      caption-location: top
+---
+
+## Replication
+
+Each of the six blocks contained one plot of each mowing × mound-vegetation
+combination (@supptbl-replication).
+
+::: {#supptbl-replication}
+
+```{r}
+knitr::kable(
+  read.csv("generated/replication.csv"), format = "html",
+  col.names = c("data", "sampled", "per plot", "per block", "per treatment", "total")
+)
+```
+
+Number of observations collected. "Per treatment" refers to each of the four
+mowing × mound-vegetation combinations.
+:::
+
+## Vegetation before treatment
+
+Plant cover and height were measured before the treatments were applied
+(@suppfig-baseline), so differences among groups are not treatment effects.
+
+![Initial plant cover (left) and height (right), grouped by the treatment each plot later received. Circles are plots, diamonds are means, and bars are 95% confidence intervals (n = 6 plots).](generated/supporting_initial_plants.png){#suppfig-baseline fig-alt="Initial plant cover and height by later treatment assignment."}
+
+## Ant mounds
+
+![Number of ant mounds per surveyed 2 ha, averaged over 2018 and 2019. Circles are plots, diamonds are means, and bars are 95% confidence intervals (n = 6 plots). Treatments sharing a letter do not differ significantly (Tukey-adjusted, α = 0.05).](generated/supporting_ant_mounds.png){#suppfig-mounds fig-alt="Ant-mound abundance in the four treatment combinations."}
+
+## Soil properties
+
+@suppfig-soil shows soil properties on and off mounds, @supptbl-soil gives their
+means, and @supptbl-interactions tests whether mowing changed the effect of
+mound vegetation.
+
+![Soil properties on and off ant mounds. Lines join the two locations within a plot (two-year averages), diamonds are means, and bars are 95% confidence intervals (n = 6 plots). Blue indicates intact and orange removed mound vegetation. `*` marks a difference between on and off mounds (p < 0.05, Holm-adjusted within each property).](generated/supporting_soil.png){#suppfig-soil fig-alt="Six soil properties on and off ant mounds in each treatment."}
+
+::: {#supptbl-soil}
+
+```{r}
+knitr::kable(
+  read.csv("generated/soil_means.csv", check.names = FALSE),
+  format = "html", align = "llrrrr"
+)
+```
+
+Soil properties on and off ant mounds (mean ± SE, n = 6 plots).
+:::
+
+::: {#supptbl-interactions}
+
+```{r}
+knitr::kable(
+  read.csv("generated/supporting_interactions.csv", colClasses = "character"),
+  format = "html", align = "llrrr",
+  col.names = c("variable", "interaction tested", "estimate", "95% CI", "p")
+)
+```
+
+Interaction tests for ant-mound abundance and soil properties. For soil, the
+three-way interaction asks whether mowing changed the effect of mound vegetation
+on the difference between on and off mounds. Estimates are in the units of each
+variable; each interaction is a single test, so p-values are not adjusted.
+:::
+
+[Download all comparisons](generated/supporting_comparisons.csv) ·
+[Download ant-mound pairwise tests](generated/ant_mound_letter_pairs.csv)
+
+## Model checks
+
+Residuals from the treatment models are shown in @suppfig-residuals and
+@suppfig-qq. Departures from model assumptions were limited to one or two plots
+in a few models (e.g. plant height and soil bulk density differences); all plots
+were retained.
+
+![Standardized residuals against fitted values for each model. Dotted lines mark ±2. "On − off" is the difference between paired locations on and off mounds.](generated/residual_checks.png){#suppfig-residuals fig-alt="Residual plots for all models."}
+
+![Normal quantile–quantile plots of standardized residuals with 95% confidence bands. Points close to the line are consistent with normally distributed residuals.](generated/qq_checks.png){#suppfig-qq fig-alt="Quantile-quantile plots for all models."}
