@@ -40,11 +40,11 @@ mowing × mound-vegetation combinations.
 Plant cover and height were measured before the treatments were applied
 (@suppfig-baseline), so differences among groups are not treatment effects.
 
-![Initial plant cover (left) and height (right), grouped by the treatment each plot later received. Circles are plots, diamonds are means, and bars are 95% confidence intervals (n = 6 plots).](generated/supporting_initial_plants.png){#suppfig-baseline fig-alt="Initial plant cover and height by later treatment assignment."}
+![Initial plant cover (left) and height (right), grouped by the treatment each plot later received. Circles are plots; diamonds and bars show group means and their unadjusted 95% confidence intervals (n = 6 plots).](generated/supporting_initial_plants.png){#suppfig-baseline fig-alt="Initial plant cover and height by later treatment assignment."}
 
 ## Ant mounds
 
-![Number of ant mounds per surveyed 2 ha, averaged over 2018 and 2019. Circles are plots, diamonds are means, and bars are 95% confidence intervals (n = 6 plots). Treatments sharing a letter do not differ significantly (Tukey-adjusted, α = 0.05).](generated/supporting_ant_mounds.png){#suppfig-mounds fig-alt="Ant-mound abundance in the four treatment combinations."}
+![Number of ant mounds per surveyed 2 ha, averaged over 2018 and 2019. Circles are plots; diamonds and bars show treatment means and their unadjusted 95% confidence intervals (n = 6 plots). Letters compare treatments using the block-adjusted model; treatments sharing a letter were not detected to differ (Tukey-adjusted, α = 0.05).](generated/supporting_ant_mounds.png){#suppfig-mounds fig-alt="Ant-mound abundance in the four treatment combinations."}
 
 ## Soil properties
 
@@ -52,7 +52,7 @@ Plant cover and height were measured before the treatments were applied
 means, and @supptbl-interactions tests whether mowing changed the effect of
 mound vegetation.
 
-![Soil properties on and off ant mounds. Lines join the two locations within a plot (two-year averages), diamonds are means, and bars are 95% confidence intervals (n = 6 plots). Blue indicates intact and orange removed mound vegetation. `*` marks a difference between on and off mounds (p < 0.05, Holm-adjusted within each property).](generated/supporting_soil.png){#suppfig-soil fig-alt="Six soil properties on and off ant mounds in each treatment."}
+![Soil properties on and off ant mounds. Lines join the two locations within a plot (two-year averages); diamonds and bars show treatment means and their unadjusted 95% confidence intervals (n = 6 plots). Blue indicates intact and orange removed mound vegetation. `*` marks a model-based on − off difference from zero (p < 0.05, Holm-adjusted within each property).](generated/supporting_soil.png){#suppfig-soil fig-alt="Six soil properties on and off ant mounds in each treatment."}
 
 ::: {#supptbl-soil}
 
@@ -84,6 +84,84 @@ variable; each interaction is a single test, so p-values are not adjusted.
 
 [Download all comparisons](generated/supporting_comparisons.csv) ·
 [Download ant-mound pairwise tests](generated/ant_mound_letter_pairs.csv)
+
+## Robustness of main findings
+
+We repeated the main bird, nest and artificial-nest predation comparisons for
+each year separately and after leaving out each block in turn
+(@supptbl-robustness). These checks use the same models as the main analysis.
+
+```{r}
+robustness <- read.csv(
+  "generated/robustness.csv", colClasses = c(period = "character"), na.strings = c("", "NA")
+)
+outcomes <- c("bird abundance index", "nest abundance", "artificial-nest predation")
+year_rows <- robustness[robustness$period %in% c("2018", "2019"), ]
+block_rows <- robustness[!is.na(robustness$omitted_block), ]
+same_direction <- function(rows) {
+  all(vapply(outcomes, function(outcome) {
+    full <- robustness$estimate[
+      robustness$outcome == outcome & robustness$period == "both years" &
+        is.na(robustness$omitted_block)
+    ]
+    values <- rows$estimate[rows$outcome == outcome]
+    length(full) == 1 && length(values) > 0 && all(sign(values) == sign(full))
+  }, logical(1)))
+}
+robustness_table <- do.call(rbind, lapply(outcomes, function(outcome) {
+  rows <- robustness[robustness$outcome == outcome, ]
+  interval <- function(period) {
+    row <- rows[rows$period == period & is.na(rows$omitted_block), ]
+    stopifnot(nrow(row) == 1)
+    sprintf("%.1f (%.1f to %.1f)", row$estimate, row$lower, row$upper)
+  }
+  omitted <- rows$estimate[!is.na(rows$omitted_block)]
+  stopifnot(length(omitted) == 6)
+  data.frame(
+    response = outcome, `both years` = interval("both years"),
+    `2018` = interval("2018"), `2019` = interval("2019"),
+    `one block omitted` = sprintf("%.1f to %.1f", min(omitted), max(omitted)),
+    units = rows$units[1], check.names = FALSE
+  )
+}))
+predation_year <- function(year) {
+  estimate <- year_rows$estimate[
+    year_rows$outcome == "artificial-nest predation" & year_rows$period == year
+  ]
+  stopifnot(length(estimate) == 1)
+  sprintf("%.1f", estimate)
+}
+includes_zero <- function(rows) any(rows$lower <= 0 & rows$upper >= 0)
+uncertainty_text <- if (includes_zero(year_rows) || includes_zero(block_rows)) {
+  "Some confidence intervals include zero, so the strength of the effects remains uncertain."
+} else {
+  "The estimates remain uncertain."
+}
+```
+
+`r if (same_direction(year_rows)) "Estimates had the same direction in both years for all three responses, although their size varied." else "Some estimates changed direction between years; see the intervals below."`
+`r if (same_direction(block_rows)) "The direction also remained the same when any one block was omitted." else "Some estimates changed direction when a block was omitted."`
+For predation, the estimate was `r predation_year("2018")` percentage points in
+2018 and `r predation_year("2019")` in 2019.
+`r uncertainty_text`
+
+::: {#supptbl-robustness}
+
+```{r}
+knitr::kable(robustness_table, format = "html", align = "lrrrrl")
+```
+
+Change with mowing in the effect of intact versus removed mound vegetation.
+For predation, the response is the on − off mound difference. The first three
+estimate columns give unadjusted 95% confidence intervals in parentheses;
+"one block omitted" gives the range of estimates, not a confidence interval.
+The full and yearly analyses use six blocks; each omitted-block analysis uses
+five. Positive bird and nest estimates indicate a greater effect of intact
+vegetation under mowing. Negative predation estimates indicate that the effect
+of intact vegetation on the on − off difference was more negative under mowing.
+:::
+
+[Download robustness checks](generated/robustness.csv)
 
 ## Model checks
 

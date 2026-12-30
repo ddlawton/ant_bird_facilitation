@@ -43,13 +43,13 @@ assets <- c(
 supporting_assets <- c(
   "supporting_initial_plants.png", "supporting_ant_mounds.png", "supporting_soil.png",
   "residual_checks.png", "qq_checks.png",
-  "supporting_comparisons.csv", "ant_mound_letter_pairs.csv"
+  "supporting_comparisons.csv", "ant_mound_letter_pairs.csv", "robustness.csv"
 )
 captions <- c(
   paste0("Figure&nbsp;", 1:4), paste0("Table&nbsp;", 1:4)
 )
 supporting_captions <- c(
-  paste0("Figure S", 1:5), paste0("Table S", 1:3)
+  paste0("Figure S", 1:5), paste0("Table S", 1:4)
 )
 stopifnot(
   count_tags("table") == 4,
@@ -65,6 +65,8 @@ stopifnot(
   all(vapply(supporting_captions, grepl, logical(1), x = supporting_html, fixed = TRUE)),
   !grepl("quarto-unresolved-ref", paste(html, supporting_html), fixed = TRUE),
   grepl("before the treatments", supporting_html, fixed = TRUE),
+  grepl("Robustness of main findings", supporting_html, fixed = TRUE),
+  grepl("not a formal test of differences", supporting_html, fixed = TRUE),
   grepl("Holm-adjusted within each response", html, fixed = TRUE),
   grepl("mowing × vegetation interaction", html, fixed = TRUE),
   grepl("mowing × vegetation interaction on on − off", html, fixed = TRUE),

@@ -66,4 +66,73 @@ stopifnot(
   blocks("mowed - unmowed, intact") == 6
 )
 
+# Check yearly and omitted-block interactions against treatment cell means.
+robustness <- check_robustness(birds, locations)
+interaction_from_cells <- function(data, column) {
+  cell <- function(mowing, vegetation) {
+    mean(data[[column]][data$mowing == mowing & data$ant_mound_vegetation == vegetation])
+  }
+  (cell("mowed", "intact") - cell("mowed", "removed")) -
+    (cell("unmowed", "intact") - cell("unmowed", "removed"))
+}
+robust_estimate <- function(outcome, period, omitted = NA_character_) {
+  selected <- robustness$outcome == outcome & robustness$period == period &
+    if (is.na(omitted)) is.na(robustness$omitted_block) else robustness$omitted_block == omitted
+  # NA comparisons for the full-data rows do not select a block.
+  robustness$estimate[which(selected)]
+}
+stopifnot(
+  nrow(robustness) == 27,
+  all(robustness$n_blocks[is.na(robustness$omitted_block)] == 6),
+  all(robustness$n_blocks[!is.na(robustness$omitted_block)] == 5)
+)
+for (year in c("2018", "2019")) {
+  annual_birds <- summarise_birds(birds[birds$time_period == year, ])
+  annual_locations <- summarise_locations(locations[locations$time_period == year, ])
+  annual_differences <- on_off_differences(annual_locations, c("cover", "height", "predation"))
+  stopifnot(
+    isTRUE(all.equal(
+      robust_estimate("bird abundance index", year),
+      interaction_from_cells(annual_birds, "bird_abundance_num_plot")
+    )),
+    isTRUE(all.equal(
+      robust_estimate("nest abundance", year),
+      interaction_from_cells(annual_birds, "bird_nest_num_plot")
+    )),
+    isTRUE(all.equal(
+      robust_estimate("artificial-nest predation", year),
+      interaction_from_cells(annual_differences, "predation_difference")
+    ))
+  )
+}
+pooled_birds <- summarise_birds(birds)
+for (block in unique(as.character(differences$block))) {
+  retained_birds <- pooled_birds[as.character(pooled_birds$block) != block, ]
+  retained_locations <- differences[as.character(differences$block) != block, ]
+  stopifnot(
+    isTRUE(all.equal(
+      robust_estimate("bird abundance index", "both years", block),
+      interaction_from_cells(retained_birds, "bird_abundance_num_plot")
+    )),
+    isTRUE(all.equal(
+      robust_estimate("nest abundance", "both years", block),
+      interaction_from_cells(retained_birds, "bird_nest_num_plot")
+    )),
+    isTRUE(all.equal(
+      robust_estimate("artificial-nest predation", "both years", block),
+      interaction_from_cells(retained_locations, "predation_difference")
+    ))
+  )
+}
+for (outcome in list(
+  list("bird abundance index", pooled_birds, "bird_abundance_num_plot"),
+  list("nest abundance", pooled_birds, "bird_nest_num_plot"),
+  list("artificial-nest predation", differences, "predation_difference")
+)) {
+  stopifnot(isTRUE(all.equal(
+    robust_estimate(outcome[[1]], "both years"),
+    interaction_from_cells(outcome[[2]], outcome[[3]])
+  )))
+}
+
 cat("Comparison checks passed\n")

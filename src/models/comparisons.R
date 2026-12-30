@@ -145,3 +145,54 @@ compare_supporting <- function(mound_fit, soil_models) {
     dplyr::bind_rows(soil)
   )
 }
+
+# Refit the main interactions by year and after omitting each block in turn.
+check_robustness <- function(birds, locations) {
+  plot_data <- function(bird_data, location_data) {
+    location_means <- summarise_locations(location_data)
+    list(
+      birds = summarise_birds(bird_data),
+      predation = on_off_differences(location_means, c("cover", "height", "predation"))
+    )
+  }
+  interactions <- function(data, period, omitted_block = NA_character_) {
+    outcomes <- list(
+      list("bird abundance index", data$birds, "bird_abundance_num_plot",
+           "observations per plot-year", FALSE),
+      list("nest abundance", data$birds, "bird_nest_num_plot",
+           "nests per surveyed plot-year", FALSE),
+      list("artificial-nest predation", data$predation, "predation_difference",
+           "percentage points", TRUE)
+    )
+    dplyr::bind_rows(lapply(outcomes, function(outcome) {
+      fit <- fit_treatment_model(droplevels(outcome[[2]]), outcome[[3]])
+      comparisons <- compare_treatments(fit, outcome[[1]], outcome[[4]], outcome[[5]])
+      interaction <- comparisons[grepl("vegetation effect", comparisons$contrast), ]
+      if (nrow(interaction) != 1 || interaction$status != "available") {
+        stop("Expected one available interaction for ", outcome[[1]], ".")
+      }
+      data.frame(
+        outcome = interaction$outcome, period = period, omitted_block = omitted_block,
+        estimate = interaction$estimate, lower = interaction$lower, upper = interaction$upper,
+        p_value = interaction$p_value, units = interaction$units, n_blocks = interaction$n_blocks
+      )
+    }))
+  }
+
+  pooled <- plot_data(birds, locations)
+  years <- sort(unique(birds$time_period))
+  annual <- lapply(years, function(year) {
+    data <- plot_data(
+      birds[birds$time_period == year, ],
+      locations[locations$time_period == year, ]
+    )
+    interactions(data, year)
+  })
+  blocks <- sort(unique(as.character(pooled$birds$block)))
+  omitted <- lapply(blocks, function(block) {
+    data <- lapply(pooled, function(x) x[as.character(x$block) != block, ])
+    interactions(data, "both years", block)
+  })
+  dplyr::bind_rows(interactions(pooled, "both years"), dplyr::bind_rows(annual),
+                   dplyr::bind_rows(omitted))
+}

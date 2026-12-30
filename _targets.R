@@ -139,6 +139,9 @@ list(
   tar_target(supporting_interactions_csv, save_table(
     supporting_interaction_table(supporting_comparisons), "supporting_interactions"
   ), format = "file"),
+  tar_target(robustness_results, check_robustness(birds, locations)),
+  tar_target(robustness_csv, save_table(robustness_results, "robustness"),
+             format = "file"),
   tar_target(initial_plants_figure, save_figure(
     plot_initial_plants(initial_plants), "supporting_initial_plants", 9, 4
   ), format = "file"),

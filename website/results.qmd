@@ -97,7 +97,7 @@ intact vegetation was greater under mowing (mowing × vegetation: birds,
 nests,
 `r p_text(bird_results, "nest abundance", "mowed - unmowed vegetation effect")`).
 
-![Bird abundance (left) and nests (right) per plot per year. Small circles are plots (mean of 2018 and 2019), diamonds are treatment means, and bars are 95% CI (n = 6). Within each panel, treatments sharing a letter do not differ (Tukey-adjusted, α = 0.05).](generated/birds.png){#fig-birds fig-alt="Bird abundance and nest numbers in the four mowing and mound-vegetation treatments."}
+![Bird abundance (left) and nests (right) per plot per year. Circles are plots (mean of 2018 and 2019); diamonds and bars show treatment means and their unadjusted 95% CI (n = 6 plots). Letters compare treatments using the block-adjusted model: treatments sharing a letter were not detected to differ (Tukey-adjusted, α = 0.05).](generated/birds.png){#fig-birds fig-alt="Bird abundance and nest numbers in the four mowing and mound-vegetation treatments."}
 
 ```{r}
 #| label: tbl-birds
@@ -123,7 +123,7 @@ or nests
 found on mounds.
 The mowing × vegetation interaction was not significant for either response.
 
-![Percentage of birds (left) and nests (right) found on ant mounds. Symbols as in @fig-birds. Within each panel, treatments sharing a letter do not differ (paired *t*-tests, Holm-adjusted, α = 0.05).](generated/mound_use.png){#fig-use fig-alt="Percentages of birds and nests found on mounds in the four treatments."}
+![Percentage of birds (left) and nests (right) found on ant mounds. Circles are plots; diamonds and bars show treatment means and their unadjusted 95% CI (n = 6 plots). Letters compare treatments within blocks: treatments sharing a letter were not detected to differ (paired *t*-tests, Holm-adjusted, α = 0.05).](generated/mound_use.png){#fig-use fig-alt="Percentages of birds and nests found on mounds in the four treatments."}
 
 ```{r}
 #| label: tbl-use
@@ -158,7 +158,7 @@ cover
 or height
 (`r p_text(habitat_results, "plant height", "mowed - unmowed vegetation effect on on/off difference")`).
 
-![Plant cover (A, B) and height (C, D) on and off ant mounds. **A, C:** plot means; lines join the two locations within a plot. **B, D:** difference between locations (on − off); values above the dashed line are higher on mounds. Letters compare differences among treatments (Tukey-adjusted); `*` marks a difference from zero (Holm-adjusted p < 0.05). Diamonds are means and bars are 95% CI (n = 6).](generated/habitat.png){#fig-habitat fig-alt="Plant cover and height on and off mounds, and the on minus off differences, in the four treatments."}
+![Plant cover (A, B) and height (C, D) on and off ant mounds. **A, C:** plot means; lines join the two locations within a plot. **B, D:** difference between locations (on − off); values above the dashed line are higher on mounds. Diamonds and bars show treatment means and their unadjusted 95% CI (n = 6 plots). Letters compare on − off differences among treatments using the block-adjusted model; treatments sharing a letter were not detected to differ (Tukey-adjusted). `*` marks a model-based on − off difference from zero (Holm-adjusted p < 0.05).](generated/habitat.png){#fig-habitat fig-alt="Plant cover and height on and off mounds, and the on minus off differences, in the four treatments."}
 
 ```{r}
 #| label: tbl-habitat
@@ -182,8 +182,10 @@ lower on mounds than off them, a difference of
 and off-mound nests in the other treatments. The effect of mound vegetation on
 this difference depended on mowing (mowing × vegetation,
 `r p_text(predation_results, "artificial-nest predation", "mowed - unmowed vegetation effect on on/off difference")`).
+The estimated interaction varied in size between years; this was not formally
+tested ([Supporting results](supporting.qmd#robustness-of-main-findings)).
 
-![Predation of artificial nests on and off ant mounds. **A:** percentage of nests predated; lines join the two locations within a plot. **B:** difference between locations (on − off); values below the dashed line mean lower predation on mounds. Letters compare differences among treatments (Tukey-adjusted); `*` marks a difference from zero (Holm-adjusted p < 0.05). Diamonds are means and bars are 95% CI (n = 6).](generated/predation.png){#fig-predation fig-alt="Artificial-nest predation on and off mounds, and the on minus off difference, in the four treatments."}
+![Predation of artificial nests on and off ant mounds. **A:** percentage of nests predated; lines join the two locations within a plot. **B:** difference between locations (on − off); values below the dashed line mean lower predation on mounds. Diamonds and bars show treatment means and their unadjusted 95% CI (n = 6 plots). Letters compare on − off differences among treatments using the block-adjusted model; treatments sharing a letter were not detected to differ (Tukey-adjusted). `*` marks a model-based on − off difference from zero (Holm-adjusted p < 0.05).](generated/predation.png){#fig-predation fig-alt="Artificial-nest predation on and off mounds, and the on minus off difference, in the four treatments."}
 
 ```{r}
 #| label: tbl-predation

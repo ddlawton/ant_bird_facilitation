@@ -13,6 +13,7 @@ stopifnot(
   nrow(targets::tar_read(habitat_comparisons)) == 22,
   nrow(targets::tar_read(predation_comparisons)) == 11,
   nrow(targets::tar_read(supporting_comparisons)) == 71,
+  nrow(targets::tar_read(robustness_results)) == 27,
   nrow(letter_pairs) == 42,
   nrow(letter_groups) == 28,
   all(letter_groups$status == "available"),
